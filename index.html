@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#102b24">
+  <title>Timed FC vs Zorox FC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar">
+      <div class="team-name timed">TIMED FC</div>
+      <div class="scoreboard">
+        <div id="score">0 - 0</div>
+        <small id="clock">00:00</small>
+      </div>
+      <div class="team-name zorox">ZOROX FC</div>
+    </header>
+    <div class="canvas-wrap">
+      <canvas id="game" aria-label="2D football game"></canvas>
+      <div id="message" class="message">KICK OFF!</div>
+      <div class="help">Move: joystick / WASD · Pass: J · Shoot: K · Sprint: Shift · Switch: Space</div>
+    </div>
+    <section class="controls">
+      <div class="left-controls">
+        <div id="stick" class="stick"><div id="knob" class="knob"></div></div>
+        <div class="small-control" id="switchBtn">SWITCH</div>
+      </div>
+      <div class="right-controls">
+        <button id="sprintBtn" class="action sprint">SPRINT</button>
+        <button id="passBtn" class="action pass">PASS</button>
+        <button id="shootBtn" class="action shoot">SHOOT</button>
+      </div>
+    </section>
+    <footer>
+      <span id="status">Timed FC in possession</span>
+      <button id="restartBtn">RESTART MATCH</button>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
