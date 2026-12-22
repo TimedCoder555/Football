@@ -1,43 +1,85 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#102b24">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#07130f" />
   <title>Timed FC vs Zorox FC</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main id="game-shell">
+  <main id="game">
     <header class="topbar">
-      <div class="team-name timed">TIMED FC</div>
+      <div class="team-name timed">
+        <span class="team-dot"></span>
+        <div><strong>TIMED FC</strong><small>4-2-2-2</small></div>
+      </div>
+
       <div class="scoreboard">
-        <div id="score">0 - 0</div>
-        <small id="clock">00:00</small>
+        <div class="score">
+          <span id="homeScore">0</span>
+          <b>:</b>
+          <span id="awayScore">0</span>
+        </div>
+        <div class="match-info">
+          <span id="matchTime">03:00</span>
+          <span id="matchStatus">FIRST HALF</span>
+        </div>
       </div>
-      <div class="team-name zorox">ZOROX FC</div>
+
+      <div class="team-name zorox">
+        <div><strong>ZOROX FC</strong><small>4-3-3</small></div>
+        <span class="team-dot"></span>
+      </div>
     </header>
-    <div class="canvas-wrap">
-      <canvas id="game" aria-label="2D football game"></canvas>
-      <div id="message" class="message">KICK OFF!</div>
-      <div class="help">Move: joystick / WASD · Pass: J · Shoot: K · Sprint: Shift · Switch: Space</div>
-    </div>
-    <section class="controls">
-      <div class="left-controls">
-        <div id="stick" class="stick"><div id="knob" class="knob"></div></div>
-        <div class="small-control" id="switchBtn">SWITCH</div>
+
+    <section class="pitch-wrap">
+      <canvas id="pitch" width="1200" height="760"></canvas>
+      <div id="rotateMessage">
+        <div class="rotate-icon">↻</div>
+        <strong>ROTATE YOUR PHONE</strong>
+        <small>Landscape mode recommended</small>
       </div>
-      <div class="right-controls">
-        <button id="sprintBtn" class="action sprint">SPRINT</button>
-        <button id="passBtn" class="action pass">PASS</button>
-        <button id="shootBtn" class="action shoot">SHOOT</button>
+      <div id="goalMessage"></div>
+      <div id="pauseOverlay">
+        <strong>PAUSED</strong>
+        <button id="resumeBtn">RESUME</button>
       </div>
     </section>
-    <footer>
-      <span id="status">Timed FC in possession</span>
-      <button id="restartBtn">RESTART MATCH</button>
+
+    <footer class="controls">
+      <div class="left-controls">
+        <div class="control-label">MOVE</div>
+        <div id="joystick">
+          <div id="joyKnob"></div>
+        </div>
+      </div>
+
+      <div class="right-controls">
+        <button class="action-btn switch-btn" id="switchBtn">
+          <span>⇄</span><small>SWITCH</small>
+        </button>
+        <button class="action-btn sprint-btn" id="sprintBtn">
+          <span>⚡</span><small>SPRINT</small>
+        </button>
+        <button class="action-btn pass-btn" id="passBtn">
+          <span>➜</span><small>PASS</small>
+        </button>
+        <button class="action-btn shoot-btn" id="shootBtn">
+          <span>◉</span><small>SHOOT</small>
+        </button>
+      </div>
     </footer>
+
+    <div class="bottom-bar">
+      <span id="playerInfo">CONTROL: MBAPPÉ</span>
+      <span id="possessionInfo">TIMED FC POSSESSION</span>
+      <button id="pauseBtn">Ⅱ PAUSE</button>
+      <button id="restartBtn">↻ RESTART</button>
+    </div>
   </main>
+
   <script src="game.js"></script>
 </body>
 </html>
