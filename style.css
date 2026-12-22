@@ -1,25 +1,394 @@
-*{box-sizing:border-box}
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{margin:0;background:#07130f;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;touch-action:none}
-#game-shell{width:min(100vw,1100px);height:100dvh;max-height:850px;display:flex;flex-direction:column;background:#10251e}
-.topbar{height:66px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;background:#0b1914;border-bottom:1px solid #29483b}
-.team-name{font-weight:900;letter-spacing:1.4px;font-size:clamp(13px,3vw,20px)}
-.timed{color:#ffd34d}.zorox{color:#67c7ff}
-.scoreboard{text-align:center;min-width:100px}.scoreboard #score{font-size:26px;font-weight:900;line-height:1}.scoreboard small{color:#b5c9bf;font-variant-numeric:tabular-nums}
-.canvas-wrap{position:relative;flex:1;min-height:0;background:#176b43;overflow:hidden}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-.message{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-size:clamp(20px,5vw,34px);font-weight:1000;text-shadow:0 3px 8px #000;pointer-events:none;opacity:0;transition:opacity .2s}
-.message.show{opacity:1}
-.help{position:absolute;left:10px;bottom:7px;color:#e2f3e9aa;font-size:10px;pointer-events:none}
-.controls{height:148px;flex:none;background:#0b1914;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;gap:12px}
-.left-controls,.right-controls{display:flex;align-items:center;gap:12px}
-.stick{width:112px;height:112px;border-radius:50%;background:#ffffff16;border:2px solid #ffffff55;position:relative;touch-action:none}
-.knob{position:absolute;width:48px;height:48px;border-radius:50%;background:#d9eee0aa;border:2px solid #fff;left:30px;top:30px;box-shadow:0 3px 10px #0006}
-.action,.small-control{border:0;border-radius:50%;width:66px;height:66px;color:#fff;font-weight:900;font-size:11px;box-shadow:0 4px 0 #0005;touch-action:none}
-.pass{background:#1689cf}.shoot{background:#d34b3f;width:76px;height:76px}.sprint{background:#a87918}
-.small-control{display:grid;place-items:center;background:#455d50;width:58px;height:58px;font-size:9px}
-.action:active,.small-control:active{filter:brightness(1.25);transform:translateY(2px)}
-footer{height:38px;flex:none;background:#08130f;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#b7c9bf;font-size:11px}
-footer button{background:#29483b;border:0;color:white;border-radius:5px;padding:6px 10px;font-weight:700;font-size:10px}
-@media(min-width:700px){.controls{height:120px}.stick{width:90px;height:90px}.knob{left:21px;top:21px}.action{width:62px;height:62px}.shoot{width:72px;height:72px}}
-@media(max-height:560px){.topbar{height:48px}.controls{height:105px}.stick{width:82px;height:82px}.knob{width:38px;height:38px;left:20px;top:20px}.action{width:54px;height:54px}.shoot{width:62px;height:62px}}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #07130f;
+  --panel: #10221b;
+  --green: #25e39a;
+  --yellow: #ffd45a;
+  --muted: #8ba397;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game {
+  width: min(100vw, 1500px);
+  height: 100dvh;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 0%, #17372a 0%, transparent 60%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.topbar {
+  flex: 0 0 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px clamp(10px, 3vw, 35px);
+  background: rgba(5, 16, 12, .95);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  z-index: 2;
+}
+
+.team-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 100px;
+}
+
+.team-name strong {
+  display: block;
+  font-size: clamp(11px, 2vw, 16px);
+  letter-spacing: 1.5px;
+}
+
+.team-name small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.team-name.zorox {
+  text-align: right;
+  justify-content: flex-end;
+}
+
+.team-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 12px var(--yellow);
+}
+
+.zorox .team-dot {
+  background: #48a6ff;
+  box-shadow: 0 0 12px #48a6ff;
+}
+
+.scoreboard {
+  text-align: center;
+  min-width: 110px;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 27px;
+  line-height: 28px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.score b {
+  color: #7d9689;
+  font-size: 18px;
+}
+
+.match-info {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+#matchTime {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.pitch-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+}
+
+#pitch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  touch-action: none;
+}
+
+.controls {
+  flex: 0 0 116px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px clamp(14px, 4vw, 48px);
+  background: linear-gradient(180deg, #10221b, #08140f);
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.left-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.control-label {
+  color: #779488;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#joystick {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle, #203a30, #11271e);
+  border: 2px solid #365849;
+  box-shadow: inset 0 0 15px #0008, 0 4px 15px #0005;
+  touch-action: none;
+}
+
+#joyKnob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 39px;
+  height: 39px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #eafff4, #7ba995);
+  border: 2px solid #d8ffeb;
+  box-shadow: 0 3px 12px #0008;
+  pointer-events: none;
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 2vw, 18px);
+}
+
+.action-btn {
+  width: clamp(55px, 10vw, 76px);
+  height: clamp(55px, 10vw, 76px);
+  border: 1px solid #456858;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1c3a2e, #0b1c14);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow: 0 5px 12px #0007, inset 0 1px 1px #ffffff20;
+  touch-action: none;
+}
+
+.action-btn span {
+  font-size: 23px;
+  line-height: 24px;
+  font-weight: 900;
+}
+
+.action-btn small {
+  font-size: 8px;
+  letter-spacing: .7px;
+  font-weight: bold;
+  color: #c3d8ce;
+}
+
+.action-btn:active {
+  transform: scale(.92);
+  filter: brightness(1.35);
+}
+
+.pass-btn {
+  border-color: #378cba;
+}
+
+.shoot-btn {
+  width: clamp(62px, 11vw, 84px);
+  height: clamp(62px, 11vw, 84px);
+  background: linear-gradient(145deg, #a64c23, #51200e);
+  border-color: #ff9a55;
+}
+
+.shoot-btn span {
+  font-size: 27px;
+}
+
+.sprint-btn {
+  border-color: #b68d35;
+}
+
+.switch-btn {
+  border-color: #647a9f;
+}
+
+.bottom-bar {
+  flex: 0 0 31px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  background: #06100c;
+  color: #91aa9d;
+  font-size: 9px;
+  letter-spacing: .6px;
+}
+
+#playerInfo {
+  color: var(--yellow);
+  font-weight: bold;
+}
+
+#possessionInfo {
+  flex: 1;
+  text-align: center;
+}
+
+.bottom-bar button {
+  border: 0;
+  color: #c7d8cf;
+  background: transparent;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 6px 3px;
+}
+
+#rotateMessage {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #06130ef2;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+#rotateMessage strong {
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+#rotateMessage small {
+  color: #8ca99a;
+  font-size: 11px;
+}
+
+.rotate-icon {
+  font-size: 48px;
+  color: var(--green);
+}
+
+#goalMessage {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(.7);
+  opacity: 0;
+  pointer-events: none;
+  color: #fff;
+  font-size: clamp(30px, 8vw, 72px);
+  font-weight: 1000;
+  letter-spacing: 5px;
+  text-shadow: 0 4px 30px #000;
+  transition: .25s;
+  z-index: 4;
+}
+
+#goalMessage.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#pauseOverlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #06130edb;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+#pauseOverlay button {
+  border: 1px solid var(--green);
+  background: #123b2a;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  #rotateMessage {
+    display: flex;
+  }
+}
+
+@media (max-height: 440px) {
+  .topbar {
+    flex-basis: 45px;
+  }
+
+  .controls {
+    flex-basis: 90px;
+  }
+
+  #joystick {
+    width: 68px;
+    height: 68px;
+  }
+
+  #joyKnob {
+    width: 32px;
+    height: 32px;
+  }
+
+  .bottom-bar {
+    flex-basis: 25px;
+  }
+}
